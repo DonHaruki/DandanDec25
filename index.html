@@ -35,8 +35,8 @@ button:disabled{opacity:.72;cursor:wait}
 </svg>
 <h1>冬夜里的一封信</h1>
 <form id="seal" hidden autocomplete="off">
-<label for="pass">请输入访问口令</label>
-<input id="pass" type="password" placeholder="请输入口令" autocomplete="off" autocapitalize="off" maxlength="32" enterkeyhint="go" spellcheck="false" required>
+<label for="pass">十二月廿五，一半是圣诞，<br>另一半是……</label>
+<input id="pass" type="text" placeholder="写下你的生日暗号" autocomplete="off" autocapitalize="off" maxlength="32" enterkeyhint="go" spellcheck="false" required>
 <button type="submit" disabled>拆开这封信</button>
 </form>
 <p id="note" role="status" aria-live="polite"></p>
@@ -52,6 +52,7 @@ button:disabled{opacity:.72;cursor:wait}
  const form=document.getElementById('seal'),input=document.getElementById('pass'),submit=form.querySelector('button');
  const salt=decode('UP6CXzB/55wjGMshxVmeEw==');
  const sealed=['Y6rx//YDMRPwYEZgvOtfZj/IaMhLQ++fxZRpriaU4gLI2+9Z4br1Ot9dvlnwKKWVR09l3SfDc8m/6OA/','qnk0g/gtIDKH4oVybcxf8OdzgWm/oszsk7gWcSHGFNutVEjiq1OEQ0wjvWdbGWhqNlzrySXgs0F8eqml','g9pYXxsujyVZCBC/19T3vVoBTW83VIAe+gpF/5B/tYHXmc8IpljiELAQ96bdoBpmfgyFfAff6Qc8Ntof'];
+ let misses=0;
  submit.disabled=false;
  form.addEventListener('submit',async e=>{
    e.preventDefault();
@@ -73,7 +74,7 @@ button:disabled{opacity:.72;cursor:wait}
      const unlocked=btoa(String.fromCharCode(...new Uint8Array(raw))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
      await unlock(unlocked,true);
    }catch{
-     note.textContent='口令不匹配，请核对后重试。';
+     note.textContent=++misses===1?'把「圣诞」的最后一个字，念两遍。':'暗号没有匹配，可以试试小名、拼音或全名。';
      submit.disabled=false;input.focus();input.select();
    }
  });
@@ -88,7 +89,7 @@ button:disabled{opacity:.72;cursor:wait}
    document.open();window.winterEntryKey=token;if(opened)window.winterEntryOpened=true;document.write(content);document.close();
  }
  if(token){try{await unlock(token,false);return}catch{note.textContent='请输入生日暗号打开这封信。'}}
- else{note.textContent='此页需要访问口令。'}
+ else{note.textContent='提示来自你的小名。'}
  form.hidden=false;
 })();
 </script></body></html>
